@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aksham | Web Designer Portfolio</title>
+<meta name="description" content="Portfolio of Aksham, a web designing student.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b17;
+    --bg2:#121226;
+    --card:rgba(255,255,255,.05);
+    --border:rgba(255,255,255,.1);
+    --text:#eceaff;
+    --muted:#a3a1c4;
+    --primary:#7c5cff;
+    --secondary:#00d4ff;
+    --accent:#ff5ca8;
+    --grad:linear-gradient(135deg,var(--primary),var(--secondary));
+    --shadow:0 10px 40px rgba(0,0,0,.35);
+  }
+  body.light{
+    --bg:#f5f4ff;
+    --bg2:#ffffff;
+    --card:rgba(255,255,255,.8);
+    --border:rgba(60,40,140,.12);
+    --text:#1b1840;
+    --muted:#5d5a85;
+    --shadow:0 10px 40px rgba(80,60,160,.15);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{
+    font-family:'Poppins',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+    overflow-x:hidden;
+    transition:background .4s,color .4s;
+  }
+  a{text-decoration:none;color:inherit}
+  ul{list-style:none}
+  button{font-family:inherit}
+  section{padding:100px 8%;position:relative}
+  .container{max-width:1150px;margin:auto}
+
+  /* Scroll progress */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:2000}
+
+  /* Cursor glow */
+  #glow{
+    position:fixed;width:350px;height:350px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(124,92,255,.22),transparent 70%);
+    transform:translate(-50%,-50%);z-index:0;
+  }
+
+  /* Navbar */
+  header{
+    position:fixed;top:0;left:0;width:100%;z-index:1500;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px 8%;
+    transition:.35s;
+  }
+  header.scrolled{
+    background:var(--card);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+    padding:12px 8%;
+  }
+  .logo{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700}
+  .logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:6px}
+  nav a{
+    padding:8px 18px;border-radius:30px;font-size:.92rem;font-weight:500;color:var(--muted);transition:.3s;
+  }
+  nav a:hover,nav a.active{background:var(--grad);color:#fff}
+  .nav-right{display:flex;align-items:center;gap:14px}
+  #themeBtn{
+    width:42px;height:42px;border-radius:50%;border:1px solid var(--border);
+    background:var(--card);color:var(--text);font-size:1.1rem;cursor:pointer;transition:.3s;
+  }
+  #themeBtn:hover{transform:rotate(25deg) scale(1.1)}
+  #menuBtn{display:none;font-size:1.7rem;background:none;border:none;color:var(--text);cursor:pointer}
+
+  /* Home */
+  #home{
+    min-height:100vh;display:flex;align-items:center;overflow:hidden;
+    background:radial-gradient(circle at 80% 20%,rgba(124,92,255,.18),transparent 45%),
+               radial-gradient(circle at 10% 90%,rgba(0,212,255,.12),transparent 45%);
+  }
+  #particles{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .hero{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
+  .hero .hi{
+    display:inline-block;padding:6px 18px;border-radius:30px;
+    background:var(--card);border:1px solid var(--border);
+    color:var(--secondary);font-size:.9rem;margin-bottom:18px;
+  }
+  .hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.1;margin-bottom:12px}
+  .hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .typing{font-size:clamp(1.2rem,2.5vw,1.7rem);font-weight:500;margin-bottom:18px;min-height:2.3rem}
+  .typing .cursor{display:inline-block;width:3px;height:1.4em;background:var(--secondary);margin-left:4px;vertical-align:middle;animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hero p.desc{color:var(--muted);max-width:520px;margin-bottom:32px}
+  .btns{display:flex;gap:16px;flex-wrap:wrap}
+  .btn{
+    padding:13px 32px;border-radius:40px;font-weight:600;font-size:.95rem;cursor:pointer;
+    border:2px solid transparent;transition:.3s;position:relative;overflow:hidden;display:inline-block;
+  }
+  .btn.primary{background:var(--grad);color:#fff;box-shadow:0 8px 25px rgba(124,92,255,.4)}
+  .btn.primary:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(124,92,255,.55)}
+  .btn.outline{border-color:var(--primary);color:var(--text);background:transparent}
+  .btn.outline:hover{background:var(--primary);color:#fff;transform:translateY(-4px)}
+
+  .hero-visual{display:flex;justify-content:center}
+  .avatar-wrap{position:relative;width:300px;height:300px;animation:float 5s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-20px)}}
+  .avatar-wrap::before{
+    content:"";position:absolute;inset:-14px;border-radius:50%;
+    background:conic-gradient(var(--primary),var(--secondary),var(--accent),var(--primary));
+    animation:spin 6s linear infinite;filter:blur(2px);
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .avatar{
+    position:absolute;inset:0;border-radius:50%;background:var(--bg2);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk',sans-serif;font-size:7rem;font-weight:700;
+  }
+  .avatar span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .chip{
+    position:absolute;padding:8px 16px;border-radius:14px;background:var(--card);
+    backdrop-filter:blur(10px);border:1px solid var(--border);font-size:.85rem;font-weight:600;box-shadow:var(--shadow);
+    animation:float 4s ease-in-out infinite;
+  }
+  .chip.c1{top:5%;right:-30px;animation-delay:-1s}
+  .chip.c2{bottom:12%;left:-50px;animation-delay:-2s}
+  .chip.c3{bottom:-10px;right:10px;animation-delay:-3s}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:1;color:var(--muted);font-size:.8rem;text-align:center}
+  .scroll-hint .mouse{width:24px;height:38px;border:2px solid var(--muted);border-radius:14px;margin:0 auto 6px;position:relative}
+  .scroll-hint .mouse::after{content:"";position:absolute;top:7px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:var(--secondary);animation:wheel 1.6s infinite}
+  @keyframes wheel{to{transform:translateY(12px);opacity:0}}
+
+  /* Section titles */
+  .title{text-align:center;margin-bottom:60px}
+  .title small{color:var(--secondary);font-weight:600;letter-spacing:3px;text-transform:uppercase;font-size:.8rem}
+  .title h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4vw,3rem);margin-top:6px}
+  .title h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .title .line{width:70px;height:4px;border-radius:4px;background:var(--grad);margin:14px auto 0}
+
+  /* About */
+  #about{background:var(--bg2)}
+  .about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:center}
+  .about-card{
+    background:var(--card);border:1px solid var(--border);border-radius:24px;padding:34px;
+    box-shadow:var(--shadow);backdrop-filter:blur(10px);
+  }
+  .about-card h3{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;margin-bottom:6px}
+  .about-card .role{color:var(--secondary);font-weight:500;margin-bottom:18px}
+  .info li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed var(--border);font-size:.95rem}
+  .info li b{color:var(--muted);font-weight:500}
+  .about-text h3{font-size:1.7rem;margin-bottom:14px;font-family:'Space Grotesk',sans-serif}
+  .about-text p{color:var(--muted);margin-bottom:16px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+  .stat{
+    text-align:center;padding:20px 10px;border-radius:18px;background:var(--card);
+    border:1px solid var(--border);transition:.3s;
+  }
+  .stat:hover{transform:translateY(-8px);border-color:var(--primary)}
+  .stat h4{font-size:2rem;font-family:'Space Grotesk',sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat p{font-size:.8rem;margin:0}
+
+  /* Projects */
+  .filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:44px}
+  .filter{
+    padding:9px 24px;border-radius:30px;border:1px solid var(--border);background:var(--card);
+    color:var(--muted);cursor:pointer;font-weight:500;transition:.3s;
+  }
+  .filter:hover{color:var(--text);border-color:var(--primary)}
+  .filter.active{background:var(--grad);color:#fff;border-color:transparent}
+  .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+  .project{
+    border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--border);
+    box-shadow:var(--shadow);transition:transform .15s ease,opacity .4s,box-shadow .3s;
+    transform-style:preserve-3d;will-change:transform;cursor:pointer;
+  }
+  .project.hide{display:none}
+  .project:hover{box-shadow:0 20px 50px rgba(124,92,255,.3)}
+  .thumb{height:190px;position:relative;display:flex;align-items:center;justify-content:center;font-size:4rem;overflow:hidden}
+  .thumb::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);
+    transform:translateX(-100%);transition:.7s;
+  }
+  .project:hover .thumb::after{transform:translateX(100%)}
+  .t1{background:linear-gradient(135deg,#7c5cff,#00d4ff)}
+  .t2{background:linear-gradient(135deg,#00c897,#00d4ff)}
+  .t3{background:linear-gradient(135deg,#fa709a,#fee140)}
+  .t4{background:linear-gradient(135deg,#f093fb,#f5576c)}
+  .t5{background:linear-gradient(135deg,#4facfe,#7c5cff)}
+  .p-body{padding:22px 24px 26px}
+  .tag{font-size:.75rem;color:var(--secondary);font-weight:600;letter-spacing:1px;text-transform:uppercase}
+  .p-body h3{margin:6px 0;font-size:1.2rem;font-family:'Space Grotesk',sans-serif}
+  .p-body p{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+  .tech{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .tech span{font-size:.72rem;padding:3px 12px;border-radius:20px;background:rgba(124,92,255,.15);color:var(--primary);font-weight:600}
+  .p-link{
+    font-weight:600;font-size:.9rem;color:#fff;cursor:pointer;border:none;
+    background:var(--grad);padding:9px 22px;border-radius:30px;transition:.3s;
+  }
+  .p-link:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(124,92,255,.45)}
+
+  /* Skills */
+  #skills{background:var(--bg2)}
+  .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+  .skills-col h3{font-family:'Space Grotesk',sans-serif;margin-bottom:26px;font-size:1.4rem}
+  .skill{margin-bottom:24px}
+  .skill-top{display:flex;justify-content:space-between;font-weight:500;margin-bottom:8px;font-size:.95rem}
+  .bar{height:10px;border-radius:10px;background:var(--border);overflow:hidden}
+  .fill{height:100%;width:0;border-radius:10px;background:var(--grad);transition:width 1.6s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden}
+  .fill::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
+    animation:shine 2.2s infinite;
+  }
+  @keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+  .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:16px;margin-top:6px}
+  .tool{
+    text-align:center;padding:22px 10px;border-radius:18px;background:var(--card);
+    border:1px solid var(--border);transition:.3s;cursor:default;
+  }
+  .tool:hover{transform:translateY(-8px) rotate(-2deg);border-color:var(--secondary);box-shadow:0 12px 30px rgba(0,212,255,.2)}
+  .tool i{font-style:normal;font-size:2rem;display:block;margin-bottom:6px}
+  .tool span{font-size:.85rem;font-weight:500}
+
+  /* Footer */
+  footer{text-align:center;padding:36px 8%;border-top:1px solid var(--border);color:var(--muted);font-size:.9rem}
+  footer b{color:var(--text)}
+
+  /* Back to top */
+  #top{
+    position:fixed;right:26px;bottom:26px;width:48px;height:48px;border-radius:50%;border:none;
+    background:var(--grad);color:#fff;font-size:1.3rem;cursor:pointer;z-index:1400;
+    opacity:0;visibility:hidden;transform:translateY(20px);transition:.35s;box-shadow:0 8px 24px rgba(124,92,255,.5);
+  }
+  #top.show{opacity:1;visibility:visible;transform:none}
+  #top:hover{transform:translateY(-5px)}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(50px);transition:opacity .9s,transform .9s}
+  .reveal.left{transform:translateX(-60px)}
+  .reveal.right{transform:translateX(60px)}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ================= PROJECT MODAL ================= */
+  #modal{
+    position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;
+    padding:20px;background:rgba(5,5,15,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    opacity:0;visibility:hidden;transition:.3s;
+  }
+  #modal.open{opacity:1;visibility:visible}
+  .modal-box{
+    width:100%;max-width:640px;max-height:92vh;overflow-y:auto;
+    background:var(--bg2);border:1px solid var(--border);border-radius:26px;
+    box-shadow:0 30px 80px rgba(0,0,0,.5);position:relative;
+    transform:translateY(40px) scale(.95);transition:.35s cubic-bezier(.22,1,.36,1);
+  }
+  #modal.open .modal-box{transform:none}
+  .modal-head{
+    display:flex;justify-content:space-between;align-items:center;gap:14px;
+    padding:20px 26px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:2;
+  }
+  .modal-head h3{font-family:'Space Grotesk',sans-serif;font-size:1.25rem}
+  .modal-head small{display:block;color:var(--muted);font-size:.78rem;line-height:1.3}
+  #modalClose{
+    width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--card);
+    color:var(--text);font-size:1.1rem;cursor:pointer;transition:.3s;flex-shrink:0;
+  }
+  #modalClose:hover{background:var(--accent);color:#fff;transform:rotate(90deg)}
+  #modalBody{padding:26px}
+
+  /* ---- Blog demo ---- */
+  .blog-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-radius:14px;background:var(--grad);color:#fff;margin-bottom:20px;font-weight:600}
+  .blog-nav span{font-size:.8rem;font-weight:400;opacity:.9}
+  .post{padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--border);margin-bottom:14px;transition:.3s}
+  .post:hover{border-color:var(--primary)}
+  .post .meta{font-size:.75rem;color:var(--secondary);font-weight:600;text-transform:uppercase;letter-spacing:1px}
+  .post h4{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;margin:4px 0}
+  .post p{color:var(--muted);font-size:.9rem}
+  .post .full{display:none;margin-top:8px}
+  .post.open .full{display:block}
+  .post-actions{display:flex;gap:10px;margin-top:12px}
+  .mini-btn{
+    padding:6px 16px;border-radius:20px;border:1px solid var(--border);background:var(--card);
+    color:var(--text);cursor:pointer;font-size:.82rem;font-weight:500;transition:.25s;
+  }
+  .mini-btn:hover{border-color:var(--primary);background:var(--primary);color:#fff}
+  .mini-btn.liked{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* ---- To-Do demo ---- */
+  .todo-form{display:flex;gap:10px;margin-bottom:18px}
+  .todo-form input{
+    flex:1;padding:12px 18px;border-radius:30px;border:1px solid var(--border);
+    background:var(--card);color:var(--text);font-family:inherit;font-size:.95rem;outline:none;transition:.3s;min-width:0;
+  }
+  .todo-form input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(124,92,255,.2)}
+  .todo-list li{
+    display:flex;align-items:center;gap:12px;padding:12px 16px;margin-bottom:10px;border-radius:14px;
+    background:var(--card);border:1px solid var(--border);animation:pop .3s;
+  }
+  @keyframes pop{from{opacity:0;transform:scale(.92)}}
+  .todo-list li span{flex:1;cursor:pointer;word-break:break-word}
+  .todo-list li.done span{text-decoration:line-through;color:var(--muted)}
+  .todo-list li input{width:18px;height:18px;accent-color:var(--primary);cursor:pointer}
+  .todo-list li button{background:none;border:none;font-size:1.05rem;cursor:pointer;opacity:.7;transition:.2s}
+  .todo-list li button:hover{opacity:1;transform:scale(1.2)}
+  .todo-foot{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.88rem;margin-top:14px}
+  .empty{text-align:center;color:var(--muted);padding:20px}
+
+  /* ---- Mobile app demo ---- */
+  .phone-wrap{display:flex;justify-content:center}
+  .phone{
+    width:270px;height:500px;border-radius:38px;padding:10px;background:#111;border:3px solid #333;
+    box-shadow:0 20px 50px rgba(0,0,0,.4);position:relative;
+  }
+  .phone::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:80px;height:18px;background:#111;border-radius:0 0 14px 14px;z-index:3}
+  .screen{width:100%;height:100%;border-radius:28px;overflow:hidden;background:#f6f5ff;color:#1b1840;display:flex;flex-direction:column;position:relative}
+  .screen.dark{background:#16162c;color:#eceaff}
+  .screen-body{flex:1;overflow-y:auto;padding:34px 16px 10px;font-size:.85rem}
+  .screen-body h5{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;margin-bottom:2px}
+  .screen-body .sub{opacity:.65;font-size:.78rem;margin-bottom:12px}
+  .app-card{border-radius:16px;padding:14px;margin-bottom:10px;color:#fff;font-weight:600;cursor:pointer;transition:.25s}
+  .app-card:hover{transform:scale(1.03)}
+  .app-card small{display:block;font-weight:400;opacity:.9}
+  .ac1{background:linear-gradient(135deg,#7c5cff,#00d4ff)}
+  .ac2{background:linear-gradient(135deg,#ff5ca8,#ffb86c)}
+  .ac3{background:linear-gradient(135deg,#00c897,#4facfe)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .chips span{padding:5px 12px;border-radius:20px;background:rgba(124,92,255,.18);font-size:.75rem;cursor:pointer}
+  .chips span.on{background:#7c5cff;color:#fff}
+  .tabbar{display:flex;justify-content:space-around;padding:10px 0 14px;background:rgba(124,92,255,.12);border-top:1px solid rgba(124,92,255,.2)}
+  .tabbar button{background:none;border:none;font-size:1.3rem;cursor:pointer;opacity:.5;transition:.25s;color:inherit}
+  .tabbar button.on{opacity:1;transform:translateY(-4px) scale(1.15)}
+  .switch-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(124,92,255,.2)}
+  .switch{width:44px;height:24px;border-radius:20px;background:#bbb;position:relative;cursor:pointer;transition:.3s;border:none}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.3s}
+  .switch.on{background:#7c5cff}
+  .switch.on::after{left:23px}
+  .phone-hint{text-align:center;color:var(--muted);font-size:.82rem;margin-top:14px}
+
+  /* ---- Game common ---- */
+  .game-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .score{display:flex;gap:10px}
+  .score div{padding:6px 16px;border-radius:14px;background:var(--card);border:1px solid var(--border);text-align:center;font-size:.8rem;color:var(--muted)}
+  .score b{display:block;font-size:1.2rem;color:var(--text);font-family:'Space Grotesk',sans-serif}
+  .game-msg{text-align:center;min-height:30px;font-weight:600;margin:16px 0 4px;color:var(--secondary)}
+  .game-btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+
+  /* Swap puzzle */
+  .swap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:320px;margin:auto}
+  .tile{
+    aspect-ratio:1;border:none;border-radius:18px;font-size:2rem;font-weight:700;font-family:'Space Grotesk',sans-serif;
+    color:#fff;cursor:pointer;transition:transform .25s,box-shadow .25s;box-shadow:0 6px 16px rgba(0,0,0,.25);
+  }
+  .tile:hover{transform:translateY(-4px)}
+  .tile.sel{transform:scale(.88) rotate(-4deg);box-shadow:0 0 0 4px var(--secondary),0 0 25px var(--secondary)}
+  .tile.ok{outline:3px solid rgba(0,255,170,.7)}
+
+  /* Tic tac toe */
+  .ttt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:auto}
+  .cell{
+    aspect-ratio:1;border-radius:18px;border:1px solid var(--border);background:var(--card);
+    font-size:2.6rem;font-weight:700;font-family:'Space Grotesk',sans-serif;cursor:pointer;color:var(--text);transition:.25s;
+  }
+  .cell:hover:not(:disabled){background:rgba(124,92,255,.2);transform:scale(1.05)}
+  .cell.x{color:var(--secondary)}
+  .cell.o{color:var(--accent)}
+  .cell.win{background:var(--grad);color:#fff;animation:pulse .6s infinite alternate}
+  @keyframes pulse{to{transform:scale(1.08)}}
+  .seg{display:flex;border-radius:30px;overflow:hidden;border:1px solid var(--border)}
+  .seg button{padding:7px 16px;border:none;background:var(--card);color:var(--muted);cursor:pointer;font-size:.82rem;font-weight:500;transition:.25s}
+  .seg button.on{background:var(--grad);color:#fff}
+
+  /* Responsive */
+  @media(max-width:900px){
+    .hero,.about-grid,.skills-grid{grid-template-columns:1fr}
+    .hero-visual{order:-1}
+    .avatar-wrap{width:220px;height:220px}
+    .avatar{font-size:5rem}
+    .chip.c1{right:-10px}.chip.c2{left:-10px}
+    .hero{text-align:center}
+    .hero p.desc{margin-inline:auto}
+    .btns{justify-content:center}
+    #menuBtn{display:block}
+    nav{
+      position:absolute;top:100%;left:0;width:100%;background:var(--bg2);
+      border-bottom:1px solid var(--border);max-height:0;overflow:hidden;transition:max-height .4s;
+    }
+    nav.open{max-height:320px}
+    nav ul{flex-direction:column;padding:14px 8%}
+    section{padding:80px 6%}
+    #glow{display:none}
+    #modalBody{padding:18px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="glow"></div>
+
+<header id="header">
+  <a href="#home" class="logo">Aksham<span>.</span></a>
+  <nav id="nav">
+    <ul>
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+    </ul>
+  </nav>
+  <div class="nav-right">
+    <button id="themeBtn" aria-label="Toggle theme">🌙</button>
+    <button id="menuBtn" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<!-- HOME -->
+<section id="home">
+  <canvas id="particles"></canvas>
+  <div class="container hero">
+    <div class="hero-text">
+      <span class="hi">👋 Hello, welcome to my portfolio</span>
+      <h1>I'm <span>Aksham</span></h1>
+      <div class="typing"><span id="typed"></span><span class="cursor"></span></div>
+      <p class="desc">A passionate Web Designing student who loves turning ideas into clean, colorful and responsive websites using HTML, CSS and JavaScript.</p>
+      <div class="btns">
+        <a href="#projects" class="btn primary">View My Work</a>
+        <a href="#about" class="btn outline">About Me</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="avatar-wrap">
+        <div class="avatar"><span>A</span></div>
+        <div class="chip c1">🎨 UI Design</div>
+        <div class="chip c2">💻 Front-End</div>
+        <div class="chip c3">⚡ Creative</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="mouse"></div>Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="title reveal">
+      <small>Get to know me</small>
+      <h2>About <span>Me</span></h2>
+      <div class="line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-card reveal left">
+        <h3>Aksham</h3>
+        <p class="role">Web Designing Student</p>
+        <ul class="info">
+          <li><b>Name</b><span>Aksham</span></li>
+          <li><b>Course</b><span>Web Designing</span></li>
+          <li><b>Focus</b><span>HTML · CSS · JavaScript</span></li>
+          <li><b>Interests</b><span>UI, Animation, Games</span></li>
+          <li><b>Status</b><span>🟢 Open to learn &amp; collaborate</span></li>
+        </ul>
+      </div>
+      <div class="about-text reveal right">
+        <h3>Designing the web, one pixel at a time</h3>
+        <p>I am Aksham, a student of Web Designing. I enjoy building websites that look good and feel great to use. From layouts and colors to smooth animations, I care about every detail of the user experience.</p>
+        <p>Right now I am strengthening my skills in HTML, CSS and JavaScript while building real projects. My goal is to become a professional front-end developer and designer who creates modern, accessible and responsive websites.</p>
+        <div class="stats">
+          <div class="stat"><h4 data-count="5">0</h4><p>Projects Built</p></div>
+          <div class="stat"><h4 data-count="3">0</h4><p>Core Languages</p></div>
+          <div class="stat"><h4 data-count="100">0</h4><p>% Passion</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="title reveal">
+      <small>My creations</small>
+      <h2>Featured <span>Projects</span></h2>
+      <div class="line"></div>
+    </div>
+    <div class="filters reveal">
+      <button class="filter active" data-f="all">All</button>
+      <button class="filter" data-f="web">Websites</button>
+      <button class="filter" data-f="ui">UI Design</button>
+      <button class="filter" data-f="js">JavaScript &amp; Games</button>
+    </div>
+    <div class="projects">
+      <article class="project reveal" data-cat="web" data-id="blog">
+        <div class="thumb t1">🌐</div>
+        <div class="p-body">
+          <span class="tag">Website</span>
+          <h3>Personal Blog Site</h3>
+          <p>A clean, responsive blog layout with posts, read more and like buttons.</p>
+          <div class="tech"><span>HTML</span><span>CSS</span><span>JS</span></div>
+          <button class="p-link" data-id="blog">View Project →</button>
+        </div>
+      </article>
+      <article class="project reveal" data-cat="js" data-id="todo">
+        <div class="thumb t2">✅</div>
+        <div class="p-body">
+          <span class="tag">JavaScript</span>
+          <h3>To-Do List App</h3>
+          <p>Add, complete and delete tasks. Your tasks are saved in the browser.</p>
+          <div class="tech"><span>HTML</span><span>CSS</span><span>JS</span></div>
+          <button class="p-link" data-id="todo">View Project →</button>
+        </div>
+      </article>
+      <article class="project reveal" data-cat="ui" data-id="app">
+        <div class="thumb t3">📱</div>
+        <div class="p-body">
+          <span class="tag">UI Design</span>
+          <h3>Mobile App Concept</h3>
+          <p>A colorful mobile-first interface concept with tabs and a dark mode switch.</p>
+          <div class="tech"><span>UI</span><span>CSS</span><span>JS</span></div>
+          <button class="p-link" data-id="app">View Project →</button>
+        </div>
+      </article>
+      <article class="project reveal" data-cat="js" data-id="swap">
+        <div class="thumb t4">🧩</div>
+        <div class="p-body">
+          <span class="tag">Game</span>
+          <h3>Game Swapping</h3>
+          <p>A tile swapping puzzle. Swap the tiles to arrange the numbers from 1 to 9.</p>
+          <div class="tech"><span>HTML</span><span>CSS</span><span>JS</span></div>
+          <button class="p-link" data-id="swap">Play Game →</button>
+        </div>
+      </article>
+      <article class="project reveal" data-cat="js" data-id="ttt">
+        <div class="thumb t5">❌⭕</div>
+        <div class="p-body">
+          <span class="tag">Game</span>
+          <h3>Tic Tac Toe</h3>
+          <p>Play with a friend or against the computer, with a live scoreboard.</p>
+          <div class="tech"><span>HTML</span><span>CSS</span><span>JS</span></div>
+          <button class="p-link" data-id="ttt">Play Game →</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="title reveal">
+      <small>What I know</small>
+      <h2>My <span>Skills</span></h2>
+      <div class="line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skills-col reveal left">
+        <h3>Technical Skills</h3>
+        <div class="skill"><div class="skill-top"><span>HTML5</span><span>90%</span></div><div class="bar"><div class="fill" data-w="90"></div></div></div>
+        <div class="skill"><div class="skill-top"><span>CSS3 &amp; Animations</span><span>85%</span></div><div class="bar"><div class="fill" data-w="85"></div></div></div>
+        <div class="skill"><div class="skill-top"><span>JavaScript</span><span>70%</span></div><div class="bar"><div class="fill" data-w="70"></div></div></div>
+        <div class="skill"><div class="skill-top"><span>Responsive Design</span><span>88%</span></div><div class="bar"><div class="fill" data-w="88"></div></div></div>
+        <div class="skill"><div class="skill-top"><span>UI / UX Basics</span><span>75%</span></div><div class="bar"><div class="fill" data-w="75"></div></div></div>
+      </div>
+      <div class="skills-col reveal right">
+        <h3>Tools I Use</h3>
+        <div class="tools">
+          <div class="tool"><i>🧩</i><span>VS Code</span></div>
+          <div class="tool"><i>🎯</i><span>Figma</span></div>
+          <div class="tool"><i>🐙</i><span>Git &amp; GitHub</span></div>
+          <div class="tool"><i>🖌️</i><span>Canva</span></div>
+          <div class="tool"><i>🔍</i><span>DevTools</span></div>
+          <div class="tool"><i>🌈</i><span>Photoshop</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed &amp; built with ❤️ by <b>Aksham</b> · Web Designing Student · © <span id="year"></span></p>
+</footer>
+
+<button id="top" aria-label="Back to top">↑</button>
+
+<!-- PROJECT POPUP -->
+<div id="modal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div><h3 id="modalTitle"></h3><small id="modalSub"></small></div>
+      <button id="modalClose" aria-label="Close">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+  /* ---------- Typing effect ---------- */
+  const words = ["Web Designing Student","Front-End Learner","UI Enthusiast","Creative Thinker"];
+  const typed = document.getElementById('typed');
+  let w = 0, c = 0, del = false;
+  (function type(){
+    const word = words[w];
+    typed.textContent = word.substring(0, c);
+    if(!del && c < word.length){ c++; setTimeout(type, 90); }
+    else if(!del){ del = true; setTimeout(type, 1400); }
+    else if(c > 0){ c--; setTimeout(type, 45); }
+    else { del = false; w = (w+1) % words.length; setTimeout(type, 300); }
+  })();
+
+  /* ---------- Particles ---------- */
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let pts = [], mouse = {x:null, y:null};
+  function resize(){
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+    const n = Math.min(80, Math.floor(canvas.width / 18));
+    pts = Array.from({length:n}, () => ({
+      x: Math.random()*canvas.width, y: Math.random()*canvas.height,
+      vx: (Math.random()-.5)*.6, vy: (Math.random()-.5)*.6, r: Math.random()*2+1
+    }));
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  canvas.parentElement.addEventListener('mousemove', e => {
+    const r = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+  });
+  canvas.parentElement.addEventListener('mouseleave', () => { mouse.x = mouse.y = null; });
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(let i=0;i<pts.length;i++){
+      const p = pts[i];
+      p.x += p.vx; p.y += p.vy;
+      if(p.x<0||p.x>canvas.width) p.vx*=-1;
+      if(p.y<0||p.y>canvas.height) p.vy*=-1;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = 'rgba(124,92,255,.8)';
+      ctx.fill();
+      for(let j=i+1;j<pts.length;j++){
+        const q = pts[j], d = Math.hypot(p.x-q.x,p.y-q.y);
+        if(d<120){
+          ctx.strokeStyle = `rgba(0,212,255,${.25*(1-d/120)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
+        }
+      }
+      if(mouse.x!==null){
+        const d = Math.hypot(p.x-mouse.x,p.y-mouse.y);
+        if(d<150){
+          ctx.strokeStyle = `rgba(255,92,168,${.4*(1-d/150)})`;
+          ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke();
+          p.x += (mouse.x-p.x)*.01; p.y += (mouse.y-p.y)*.01;
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  /* ---------- Cursor glow ---------- */
+  const glow = document.getElementById('glow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+  /* ---------- Header, progress, active link, back to top ---------- */
+  const header = document.getElementById('header');
+  const progress = document.getElementById('progress');
+  const topBtn = document.getElementById('top');
+  const links = document.querySelectorAll('nav a');
+  const sections = [...links].map(a => document.querySelector(a.getAttribute('href')));
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    header.classList.toggle('scrolled', y > 40);
+    topBtn.classList.toggle('show', y > 500);
+    const h = document.documentElement.scrollHeight - innerHeight;
+    progress.style.width = (y / h * 100) + '%';
+    let current = 0;
+    sections.forEach((s,i) => { if(y + 160 >= s.offsetTop) current = i; });
+    links.forEach((a,i) => a.classList.toggle('active', i === current));
+  });
+  topBtn.onclick = () => scrollTo({top:0, behavior:'smooth'});
+
+  /* ---------- Mobile menu ---------- */
+  const nav = document.getElementById('nav');
+  const menuBtn = document.getElementById('menuBtn');
+  menuBtn.onclick = () => {
+    nav.classList.toggle('open');
+    menuBtn.textContent = nav.classList.contains('open') ? '✕' : '☰';
+  };
+  links.forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.textContent = '☰'; }));
+
+  /* ---------- Theme toggle ---------- */
+  const themeBtn = document.getElementById('themeBtn');
+  try{
+    if(localStorage.getItem('theme') === 'light'){ document.body.classList.add('light'); themeBtn.textContent = '☀️'; }
+  }catch(e){}
+  themeBtn.onclick = () => {
+    const light = document.body.classList.toggle('light');
+    themeBtn.textContent = light ? '☀️' : '🌙';
+    try{ localStorage.setItem('theme', light ? 'light' : 'dark'); }catch(e){}
+  };
+
+  /* ---------- Reveal on scroll + skill bars + counters ---------- */
+  function countUp(el){
+    const target = +el.dataset.count; let n = 0;
+    const step = Math.max(1, Math.ceil(target / 60));
+    const t = setInterval(() => {
+      n += step;
+      if(n >= target){ n = target; clearInterval(t); }
+      el.textContent = n;
+    }, 25);
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if(!en.isIntersecting) return;
+      en.target.classList.add('visible');
+      en.target.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.w + '%');
+      en.target.querySelectorAll('[data-count]').forEach(countUp);
+      io.unobserve(en.target);
+    });
+  }, {threshold:.15});
+  document.querySelectorAll('.reveal').forEach((el,i) => {
+    el.style.transitionDelay = (i % 3) * 0.12 + 's';
+    io.observe(el);
+  });
+
+  /* ---------- Project filter ---------- */
+  const filters = document.querySelectorAll('.filter');
+  const projects = document.querySelectorAll('.project');
+  filters.forEach(btn => btn.addEventListener('click', () => {
+    filters.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.f;
+    projects.forEach(p => {
+      const show = f === 'all' || p.dataset.cat === f;
+      p.classList.toggle('hide', !show);
+      if(show){ p.style.transitionDelay = '0s'; p.classList.add('visible'); }
+    });
+  }));
+
+  /* ---------- 3D tilt on project cards ---------- */
+  projects.forEach(card => {
+    card.addEventListener('mousemove', e => {
+      if(matchMedia('(max-width:900px)').matches) return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = `perspective(800px) rotateY(${x*12}deg) rotateX(${-y*12}deg) translateY(-6px)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+
+  /* =====================================================
+     PROJECT POPUP + WORKING PROJECTS
+  ===================================================== */
+  const modal = document.getElementById('modal');
+  const modalBody = document.getElementById('modalBody');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalSub = document.getElementById('modalSub');
+
+  function openProject(id){
+    const p = PROJECTS[id];
+    if(!p) return;
+    modalTitle.textContent = p.title;
+    modalSub.textContent = p.sub;
+    modalBody.innerHTML = '';
+    p.render(modalBody);
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeProject(){
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    setTimeout(() => { if(!modal.classList.contains('open')) modalBody.innerHTML = ''; }, 350);
+  }
+  document.getElementById('modalClose').onclick = closeProject;
+  modal.addEventListener('click', e => { if(e.target === modal) closeProject(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeProject(); });
+
+  // Click on card or button opens the project
+  projects.forEach(card => card.addEventListener('click', () => openProject(card.dataset.id)));
+
+  const PROJECTS = {
+
+    /* ---------------- 1. PERSONAL BLOG SITE ---------------- */
+    blog:{
+      title:'Personal Blog Site', sub:'HTML · CSS · JavaScript',
+      render(box){
+        const posts = [
+          {tag:'Learning', t:'My First Week in Web Designing', s:'Starting my journey with HTML and CSS was exciting and a little scary.', f:'I learned how to structure a page with HTML, style it with CSS and make it responsive. Every small win, like centering a div, felt like a big victory!'},
+          {tag:'Design', t:'Why Colors Matter in a Website', s:'Colors change how people feel when they visit a website.', f:'A good color palette guides the eyes, builds trust and makes your content readable. I now start every project by picking 3 main colors.'},
+          {tag:'JavaScript', t:'Making Pages Come Alive', s:'JavaScript turns a static page into an interactive experience.', f:'With a few lines of JavaScript I can open popups, filter cards and build small games. Practice every day is the secret.'}
+        ];
+        box.innerHTML = `<div class="blog-nav">📝 Aksham's Blog <span>Home · Posts · About</span></div><div id="posts"></div>`;
+        const wrap = box.querySelector('#posts');
+        posts.forEach(p => {
+          const el = document.createElement('div');
+          el.className = 'post';
+          el.innerHTML = `<div class="meta">${p.tag}</div><h4>${p.t}</h4><p>${p.s}</p>
+            <p class="full">${p.f}</p>
+            <div class="post-actions">
+              <button class="mini-btn rd">Read more</button>
+              <button class="mini-btn lk">🤍 <span>0</span></button>
+            </div>`;
+          const rd = el.querySelector('.rd'), lk = el.querySelector('.lk');
+          let likes = 0;
+          rd.onclick = () => { el.classList.toggle('open'); rd.textContent = el.classList.contains('open') ? 'Show less' : 'Read more'; };
+          lk.onclick = () => {
+            const liked = lk.classList.toggle('liked');
+            likes += liked ? 1 : -1;
+            lk.innerHTML = (liked ? '❤️ ' : '🤍 ') + '<span>' + likes + '</span>';
+          };
+          wrap.appendChild(el);
+        });
+      }
+    },
+
+    /* ---------------- 2. TO-DO LIST APP ---------------- */
+    todo:{
+      title:'To-Do List App', sub:'Tasks are saved in your browser',
+      render(box){
+        let tasks = [];
+        try{ tasks = JSON.parse(localStorage.getItem('aksham_todos')) || []; }catch(e){}
+        box.innerHTML = `
+          <form class="todo-form"><input type="text" placeholder="Add a new task..." maxlength="80" required><button class="btn primary" style="padding:10px 24px">Add</button></form>
+          <ul class="todo-list"></ul>
+          <div class="todo-foot"><span class="cnt"></span><button class="mini-btn clr" type="button">Clear completed</button></div>`;
+        const form = box.querySelector('form'), input = box.querySelector('input');
+        const list = box.querySelector('.todo-list'), cnt = box.querySelector('.cnt');
+        const save = () => { try{ localStorage.setItem('aksham_todos', JSON.stringify(tasks)); }catch(e){} };
+        function paint(){
+          list.innerHTML = '';
+          if(!tasks.length) list.innerHTML = '<div class="empty">🎉 No tasks yet. Add your first one!</div>';
+          tasks.forEach((t,i) => {
+            const li = document.createElement('li');
+            if(t.done) li.classList.add('done');
+            li.innerHTML = `<input type="checkbox" ${t.done?'checked':''}><span></span><button title="Delete">🗑️</button>`;
+            li.querySelector('span').textContent = t.text;
+            li.querySelector('input').onchange = () => { t.done = !t.done; save(); paint(); };
+            li.querySelector('span').onclick = () => { t.done = !t.done; save(); paint(); };
+            li.querySelector('button').onclick = () => { tasks.splice(i,1); save(); paint(); };
+            list.appendChild(li);
+          });
+          const left = tasks.filter(t => !t.done).length;
+          cnt.textContent = left + ' task' + (left===1?'':'s') + ' left';
+        }
+        form.onsubmit = e => {
+          e.preventDefault();
+          const v = input.value.trim();
+          if(!v) return;
+          tasks.push({text:v, done:false});
+          input.value = ''; save(); paint();
+        };
+        box.querySelector('.clr').onclick = () => { tasks = tasks.filter(t => !t.done); save(); paint(); };
+        paint();
+        input.focus();
+      }
+    },
+
+    /* ---------------- 3. MOBILE APP CONCEPT ---------------- */
+    app:{
+      title:'Mobile App Concept', sub:'Tap the tabs and the switch inside the phone',
+      render(box){
+        box.innerHTML = `<div class="phone-wrap"><div class="phone"><div class="screen" id="scr">
+          <div class="screen-body" id="scrBody"></div>
+          <div class="tabbar">
+            <button data-t="home" class="on">🏠</button>
+            <button data-t="explore">🔍</button>
+            <button data-t="profile">👤</button>
+          </div></div></div></div>
+          <p class="phone-hint">👆 This is an interactive phone screen</p>`;
+        const scr = box.querySelector('#scr'), body = box.querySelector('#scrBody');
+        const tabs = box.querySelectorAll('.tabbar button');
+        let dark = false, notif = true;
+        const views = {
+          home(){ return `<h5>Hello, Aksham 👋</h5><div class="sub">What will you learn today?</div>
+            <div class="app-card ac1">🎨 UI Design<small>Lesson 5 · 20 min</small></div>
+            <div class="app-card ac2">💻 HTML &amp; CSS<small>Lesson 8 · 35 min</small></div>
+            <div class="app-card ac3">⚡ JavaScript<small>Lesson 3 · 25 min</small></div>`; },
+          explore(){ return `<h5>Explore</h5><div class="sub">Pick a topic</div>
+            <div class="chips"><span class="on">All</span><span>Design</span><span>Code</span><span>Games</span></div>
+            <div class="app-card ac3">🧩 Layout Basics<small>12 lessons</small></div>
+            <div class="app-card ac1">🌈 Color Theory<small>8 lessons</small></div>
+            <div class="app-card ac2">🎮 Mini Games<small>6 lessons</small></div>`; },
+          profile(){ return `<h5>My Profile</h5><div class="sub">Aksham · Web Designing</div>
+            <div class="switch-row"><span>🌙 Dark mode</span><button class="switch ${dark?'on':''}" id="swDark"></button></div>
+            <div class="switch-row"><span>🔔 Notifications</span><button class="switch ${notif?'on':''}" id="swNotif"></button></div>
+            <div class="app-card ac1" style="margin-top:14px">🏆 Level 3 Learner<small>Keep going!</small></div>`; }
+        };
+        function show(name){
+          body.innerHTML = views[name]();
+          tabs.forEach(b => b.classList.toggle('on', b.dataset.t === name));
+          body.querySelectorAll('.chips span').forEach(ch => ch.onclick = () => {
+            body.querySelectorAll('.chips span').forEach(x => x.classList.remove('on')); ch.classList.add('on');
+          });
+          const d = body.querySelector('#swDark'), n = body.querySelector('#swNotif');
+          if(d) d.onclick = () => { dark = !dark; scr.classList.toggle('dark', dark); d.classList.toggle('on', dark); };
+          if(n) n.onclick = () => { notif = !notif; n.classList.toggle('on', notif); };
+        }
+        tabs.forEach(b => b.onclick = () => show(b.dataset.t));
+        show('home');
+      }
+    },
+
+    /* ---------------- 4. GAME SWAPPING (tile swap puzzle) ---------------- */
+    swap:{
+      title:'Game Swapping', sub:'Tap two tiles to swap them. Arrange 1 to 9 in order!',
+      render(box){
+        const colors = ['#7c5cff','#00b4d8','#ff5ca8','#00c897','#f5a524','#6c63ff','#f5576c','#4facfe','#9b5de5'];
+        let tiles, sel = null, moves = 0, won = false, best = null;
+        try{ best = +localStorage.getItem('aksham_swap_best') || null; }catch(e){}
+        box.innerHTML = `
+          <div class="game-top">
+            <div class="score"><div>Moves<b class="mv">0</b></div><div>Best<b class="bs">${best ?? '-'}</b></div></div>
+            <button class="mini-btn nw">🔀 New Game</button>
+          </div>
+          <div class="swap-grid"></div>
+          <div class="game-msg"></div>`;
+        const grid = box.querySelector('.swap-grid'), msg = box.querySelector('.game-msg');
+        const mv = box.querySelector('.mv'), bs = box.querySelector('.bs');
+        function isSorted(a){ return a.every((v,i) => v === i+1); }
+        function shuffle(){
+          do{
+            tiles = [1,2,3,4,5,6,7,8,9];
+            for(let i=8;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [tiles[i],tiles[j]] = [tiles[j],tiles[i]]; }
+          }while(isSorted(tiles));
+          sel = null; moves = 0; won = false; mv.textContent = 0; msg.textContent = 'Pick a tile to start 👆'; paint();
+        }
+        function paint(){
+          grid.innerHTML = '';
+          tiles.forEach((v,i) => {
+            const b = document.createElement('button');
+            b.className = 'tile' + (sel===i?' sel':'') + (v===i+1?' ok':'');
+            b.style.background = colors[v-1];
+            b.textContent = v;
+            b.onclick = () => pick(i);
+            grid.appendChild(b);
+          });
+        }
+        function pick(i){
+          if(won) return;
+          if(sel === null){ sel = i; msg.textContent = 'Now pick another tile to swap'; paint(); return; }
+          if(sel === i){ sel = null; msg.textContent = 'Pick a tile 👆'; paint(); return; }
+          [tiles[sel],tiles[i]] = [tiles[i],tiles[sel]];
+          sel = null; moves++; mv.textContent = moves;
+          if(isSorted(tiles)){
+            won = true; msg.textContent = '🎉 You won in ' + moves + ' moves!';
+            if(best === null || moves < best){
+              best = moves; bs.textContent = best;
+              try{ localStorage.setItem('aksham_swap_best', best); }catch(e){}
+            }
+          }else msg.textContent = 'Nice! Keep swapping';
+          paint();
+        }
+        box.querySelector('.nw').onclick = shuffle;
+        shuffle();
+      }
+    },
+
+    /* ---------------- 5. TIC TAC TOE ---------------- */
+    ttt:{
+      title:'Tic Tac Toe', sub:'Play with a friend or against the computer',
+      render(box){
+        const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+        let board, turn, over, mode = 'cpu';
+        const sc = {X:0, O:0, D:0};
+        box.innerHTML = `
+          <div class="game-top">
+            <div class="seg"><button data-m="cpu" class="on">🤖 vs Computer</button><button data-m="pvp">👫 2 Players</button></div>
+            <div class="score"><div>X<b class="sx">0</b></div><div>Draw<b class="sd">0</b></div><div>O<b class="so">0</b></div></div>
+          </div>
+          <div class="ttt-grid"></div>
+          <div class="game-msg"></div>
+          <div class="game-btns"><button class="mini-btn rs">🔄 New Round</button><button class="mini-btn rsc">♻️ Reset Score</button></div>`;
+        const grid = box.querySelector('.ttt-grid'), msg = box.querySelector('.game-msg');
+        const sx = box.querySelector('.sx'), so = box.querySelector('.so'), sd = box.querySelector('.sd');
+        function winner(b){
+          for(const l of lines){ if(b[l[0]] && b[l[0]]===b[l[1]] && b[l[0]]===b[l[2]]) return {p:b[l[0]], l}; }
+          return null;
+        }
+        function paint(win){
+          grid.innerHTML = '';
+          board.forEach((v,i) => {
+            const c = document.createElement('button');
+            c.className = 'cell' + (v ? ' ' + v.toLowerCase() : '') + (win && win.l.includes(i) ? ' win' : '');
+            c.textContent = v || '';
+            c.disabled = !!v || over;
+            c.onclick = () => play(i);
+            grid.appendChild(c);
+          });
+        }
+        function score(){ sx.textContent = sc.X; so.textContent = sc.O; sd.textContent = sc.D; }
+        function finish(){
+          const w = winner(board);
+          if(w){ over = true; sc[w.p]++; msg.textContent = '🏆 ' + w.p + ' wins!'; paint(w); score(); return true; }
+          if(board.every(Boolean)){ over = true; sc.D++; msg.textContent = '🤝 It\'s a draw!'; paint(); score(); return true; }
+          return false;
+        }
+        function play(i){
+          if(over || board[i]) return;
+          board[i] = turn;
+          if(finish()) return;
+          turn = turn === 'X' ? 'O' : 'X';
+          msg.textContent = 'Turn: ' + turn;
+          paint();
+          if(mode === 'cpu' && turn === 'O'){
+            over = true; paint(); // lock while computer thinks
+            setTimeout(() => { over = false; cpu(); }, 450);
+          }
+        }
+        function cpu(){
+          const empty = board.map((v,i) => v ? null : i).filter(v => v !== null);
+          const tryWin = who => empty.find(i => { const b = board.slice(); b[i] = who; return winner(b); });
+          let m = tryWin('O');
+          if(m === undefined) m = tryWin('X');
+          if(m === undefined && !board[4]) m = 4;
+          if(m === undefined) m = empty[Math.floor(Math.random()*empty.length)];
+          play(m);
+        }
+        function reset(){
+          board = Array(9).fill(null); turn = 'X'; over = false;
+          msg.textContent = 'Turn: X'; paint();
+        }
+        box.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+          box.querySelectorAll('.seg button').forEach(x => x.classList.remove('on'));
+          b.classList.add('on'); mode = b.dataset.m;
+          sc.X = sc.O = sc.D = 0; score(); reset();
+        });
+        box.querySelector('.rs').onclick = reset;
+        box.querySelector('.rsc').onclick = () => { sc.X = sc.O = sc.D = 0; score(); reset(); };
+        reset();
+      }
+    }
+  };
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
